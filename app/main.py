@@ -26,6 +26,14 @@ app.include_router(dashboard_router)
 app.include_router(admin_router)
 
 
+from fastapi.responses import RedirectResponse
+
+
+@app.get("/")
+async def root():
+    return RedirectResponse(url="/static/login.html")
+
+
 @app.get("/health")
 async def health():
     return {"status": "ok"}
